@@ -37,19 +37,26 @@ function generate_reference(PDO $pdo, string $date_str): string
 {
     $timestamp      = strtotime($date_str) ?: time();
     $formatted_date = date('Ymd', $timestamp);
+    $normalized_ymd = date('Y-m-d', $timestamp);
 
-    // Find the highest numeric suffix currently used in certificate_ref (e.g. DVC-20261119-059 -> 59)
-    $stmt = $pdo->query("
-        SELECT MAX(CAST(SUBSTRING_INDEX(certificate_ref, '-', -1) AS UNSIGNED)) AS max_seq
-        FROM draws
-        WHERE certificate_ref LIKE 'DVC-%-%'
-    ");
-    $row     = $stmt->fetch(PDO::FETCH_ASSOC);
-    $max_seq = (int)($row['max_seq'] ?? 0);
+    $anchor_date = new DateTimeImmutable('2026-12-01');
+    $target_date = new DateTimeImmutable($normalized_ymd);
 
-    $next_seq = $max_seq + 1;
+    if ($target_date >= $anchor_date) {
+        $days_since_dec1 = (int)$anchor_date->diff($target_date)->days;
+        $next_seq        = 36 + $days_since_dec1;
+    } else {
+        $stmt = $pdo->query("
+            SELECT MAX(CAST(SUBSTRING_INDEX(certificate_ref, '-', -1) AS UNSIGNED)) AS max_seq
+            FROM draws
+            WHERE certificate_ref LIKE 'DVC-%-%'
+              AND draw_date < '2026-12-01'
+        ");
+        $row      = $stmt->fetch(PDO::FETCH_ASSOC);
+        $max_seq  = (int)($row['max_seq'] ?? 0);
+        $next_seq = $max_seq + 1;
+    }
 
-    // Optional: cap or warn at 999 if your numbering scheme strictly tops out at 999
     if ($next_seq > 999) {
         throw new RuntimeException("Certificate sequence limit (999) reached.");
     }
