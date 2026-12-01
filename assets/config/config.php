@@ -33,6 +33,7 @@ function check_auth($allowed_roles = []) {
     }
 }
 
+// Reference Number Starting from DEc 01
 function generate_reference(PDO $pdo, string $date_str): string
 {
     $timestamp      = strtotime($date_str) ?: time();
