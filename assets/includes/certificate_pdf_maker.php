@@ -243,11 +243,6 @@ function build_draw_certificate_html(array $draw, string $verify_url): string
                 <div class="sec-heading">Recorded Notes &amp; Exception Details</div>
                 ' . $notes_block . '
                 ' . $exc_details_block . '
-
-                <div class="sec-heading" style="margin-top: 18pt;">Additional Comments &amp; Reviewer Notes</div>
-                <div class="comments-space-box">
-                    <div class="comments-placeholder">Space reserved for supplemental reviewer comments or follow-up notes.</div>
-                </div>
             </div>
         </div>';
     }
@@ -530,12 +525,9 @@ function build_draw_certificate_html(array $draw, string $verify_url): string
         <!-- Title & Statement -->
         <div class="title-block">
             <div class="eyebrow">Independent Draw Observation &amp; Certification</div>
-            <div class="main-title">Certificate of Lottery Draw Verification</div>
+            <div class="main-title">Daily Draw Veriﬁcation Certiﬁcate</div>
             <div class="divider-line"><span class="divider-diamond">&#9670;</span></div>
-            <p class="statement">
-                This is to certify that on ' . $e($draw_date_txt) . ',
-                an independent observer from BDO East Africa (Rwanda) Ltd watched the Intego National Lottery Draw, Owned by the Government of Rwanda, Regulated by the National Lottery and Gambling Commission(NLGC) under RDB and Operated by Moja Rwanda Ltd(Moja group Inc) that took place at ' . $e($draw['venue_location']) . '.
-                The winning numbers below were recorded by two people independently and checked against the central system.
+            <p class="statement">BDO East Africa (Rwanda) Ltd, engaged by Moja Rwanda Limited as Independent Veriﬁer, certiﬁes that its Draw Veriﬁcation Oﬀicer physically attended and independently observed the InteGo! National Lottery Draw held on .' . $e($draw_date_txt) . ' at the Rwanda Broadcasting Agency (RBA) Studio, Kacyiru, Kigali. BDO independently recorded the winning numbers below and reconciled them to the oﬀicial draw records and the Client Central System.
             </p>
         </div>
 
@@ -588,16 +580,16 @@ function build_draw_certificate_html(array $draw, string $verify_url): string
         <table class="layout" style="margin-top: 2pt;">
             <tr>
                 <td style="width: 49%; vertical-align: top; padding-right: 10pt;">
-                    <div class="sec-heading">What We Checked</div>
-                    <div class="chk-row"><span class="tick-box ' . ($chk_pre ? 'tick-on' : '') . '">' . ($chk_pre ? '&#10003;' : '&nbsp;') . '</span>Pre-Draw Machinery &amp; Equipment Check</div>
-                    <div class="chk-row"><span class="tick-box ' . ($chk_obs ? 'tick-on' : '') . '">' . ($chk_obs ? '&#10003;' : '&nbsp;') . '</span>Live Draw Observed Against the SOP</div>
-                    <div class="chk-row"><span class="tick-box ' . ($chk_post ? 'tick-on' : '') . '">' . ($chk_post ? '&#10003;' : '&nbsp;') . '</span>Post-Draw Reconciliation &amp; Audit</div>
+                    <div class="sec-heading">Procedures Performed</div>
+                    <div class="chk-row"><span class="tick-box ' . ($chk_pre ? 'tick-on' : '') . '">' . ($chk_pre ? '&#10003;' : '&nbsp;') . '</span>Pre-Draw Veriﬁcation — Draw Id And Timing Conﬁrmed; EquipmentReadiness And Pre-Draw Controls Observed; Sales Cut-Oﬀ EvidenceReviewed.</div>
+                    <div class="chk-row"><span class="tick-box ' . ($chk_obs ? 'tick-on' : '') . '">' . ($chk_obs ? '&#10003;' : '&nbsp;') . '</span>Draw Observation — Draw Observed Against Approved Game Rules and Live Draw Sops; Winning Numbers Independently Recorded.</div>
+                    <div class="chk-row"><span class="tick-box ' . ($chk_post ? 'tick-on' : '') . '">' . ($chk_post ? '&#10003;' : '&nbsp;') . '</span>Post-Draw Veriﬁcation — Results Reconciled To Oﬃcial Draw Records and The Central System.</div>
                 </td>
                 <td style="width: 51%; vertical-align: top; padding-left: 10pt;">
                     <div class="sec-heading">Exceptions Identified</div>
-                    <div class="chk-row"><span class="tick-box ' . ($exc_status === 'NONE' ? 'tick-on' : '') . '">' . ($exc_status === 'NONE' ? '&#10003;' : '&nbsp;') . '</span><strong>None.</strong></div>
-                    <div class="chk-row"><span class="tick-box ' . ($exc_status === 'MINOR_RESOLVED' ? 'tick-flag' : '') . '">' . ($exc_status === 'MINOR_RESOLVED' ? '&#10003;' : '&nbsp;') . '</span>Minor issue(s) noted and resolved during the session.</div>
-                    <div class="chk-row"><span class="tick-box ' . ($exc_status === 'SIGNIFICANT_EXCEPTION' ? 'tick-flag' : '') . '">' . ($exc_status === 'SIGNIFICANT_EXCEPTION' ? '&#10003;' : '&nbsp;') . '</span>Significant exception(s) &mdash; Report Ref: <strong>' . $e($exc_ref !== '' ? $exc_ref : 'N/A') . '</strong></div>
+                    <div class="chk-row"><span class="tick-box ' . ($exc_status === 'NONE' ? 'tick-on' : '') . '">' . ($exc_status === 'NONE' ? '&#10003;' : '&nbsp;') . '</span><strong>None Identified</strong></div>
+                    <div class="chk-row"><span class="tick-box ' . ($exc_status === 'MINOR_RESOLVED' ? 'tick-flag' : '') . '">' . ($exc_status === 'MINOR_RESOLVED' ? '&#10003;' : '&nbsp;') . '</span>Minor Deviation(s) Noted and Resolved During the Session (See Supplementary Record).</div>
+                    <div class="chk-row"><span class="tick-box ' . ($exc_status === 'SIGNIFICANT_EXCEPTION' ? 'tick-flag' : '') . '">' . ($exc_status === 'SIGNIFICANT_EXCEPTION' ? '&#10003;' : '&nbsp;') . '</span>Signiﬁcant Exception(s): Certiﬁcate Qualiﬁed / Withheld —Exception Report Ref: N/A<strong>' . $e($exc_ref !== '' ? $exc_ref : 'N/A') . '</strong></div>
                 </td>
             </tr>
         </table>

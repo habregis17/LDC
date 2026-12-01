@@ -2073,7 +2073,7 @@ $slot_labels = [
 
             <div style="margin-bottom: 20px;">
                 <label style="font-size: 0.85rem; font-weight: 600;">Verification Conclusion</label>
-                <textarea name="procedure_notes" rows="2" placeholder="Verification Conclusion" style="width: 100%; padding: 8px; border: 1px solid var(--pale-charcoal); margin-top: 4px;"><?= htmlspecialchars($val_notes) ?></textarea>
+                <textarea name="procedure_notes" rows="2" placeholder="Verification Conclusion" style="width: 100%; padding: 8px; border: 1px solid var(--pale-charcoal); margin-top: 4px;" >Based on the procedures performed and evidence obtained, nothing came to our attention indicating that the draw was notconducted in accordance with the approved Game Rules and Live Draw SOPs, or that the winning numbers recorded on thecertiﬁcate diﬀer from the oﬀicial draw records. No signiﬁcant exceptions were identiﬁed</textarea>
             </div>
 
             <!-- Save Progress + MFA Step 1 vs Step 2 Submission Controls -->
