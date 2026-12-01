@@ -391,9 +391,6 @@ $ball_colors = [
         <?php endif; ?>
 
         <div class="footer-bar">
-            <span class="footer-note">
-                BDO East Africa (Rwanda) Ltd
-            </span>
             <a href="https://bdo-ea.com" target="_blank" rel="noopener noreferrer" class="bdo-btn">
                 <i class="fa-solid fa-globe"></i> Visit our Official Website
             </a>
