@@ -10,9 +10,13 @@ $current_page = basename($_SERVER['PHP_SELF']);
         <i class="fa-solid fa-shield-virus fa-2x"></i>
     </div>
     <nav>
-        <a href="<?= BASE_URL ?>Home/" class="<?= $current_page === 'Home/' ? 'active' : '' ?>">
-            <i class="fa-solid fa-chart-line"></i> Home
-        </a>
+    <!-- if stakeholder hide the Home link -->
+        <?php if (!(isset($_SESSION['role_code']) && $_SESSION['role_code'] === 'STAKEHOLDER')): ?>
+            <a href="<?= BASE_URL ?>Home/" class="<?= $current_page === 'Home/' ? 'active' : '' ?>">
+                <i class="fa-solid fa-chart-line"></i> Home
+            </a>
+        <?php endif; ?>
+
         <?php if (isset($_SESSION['role_code']) && $_SESSION['role_code'] === 'PRIMARY_VERIFIER'): ?>
             <a href="javascript:void(0)" onclick="openAddDrawModal()" class="<?= $current_page === 'Home/Draws/Initiate' ? 'active' : '' ?>">
                 <i class="fa-solid fa-plus-circle"></i> New Draw Verification

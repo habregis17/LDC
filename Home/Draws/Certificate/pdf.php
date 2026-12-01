@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../../../assets/config/config.php';
 require_once __DIR__ . '/../../../assets/includes/certificate_pdf_maker.php';
 
-check_auth(['PARTNER', 'PRIMARY_VERIFIER', 'ADMIN']);
+check_auth(['PARTNER', 'PRIMARY_VERIFIER', 'ADMIN', 'STAKEHOLDER']);
 
 $id_param = trim($_GET['id'] ?? '');
 $mode     = ($_GET['mode'] ?? 'inline') === 'download' ? 'download' : 'inline';

@@ -2,6 +2,12 @@
 require_once '../assets/config/config.php';
 check_auth();
 
+// if stakeholder redirect to draws page
+if (isset($_SESSION['role_code']) && $_SESSION['role_code'] === 'STAKEHOLDER') {
+    header('Location: ' . BASE_URL . 'Home/Draws/');
+    exit;
+}
+
 // Include Header & Sidebar
 include_once __DIR__ . '/../assets/includes/header.php';
 include_once __DIR__ . '/../assets/includes/sidebar.php';

@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     
                     // Dispatch credentials email via PHPMailer
                     $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? "https" : "http";
-                    $login_link = $protocol . "://" . $_SERVER['HTTP_HOST'] . BASE_URL . "login.php";
+                    $login_link = $protocol . "://" . $_SERVER['HTTP_HOST'];
                     
                     $email_subject = "Your LDC System Access Credentials";
                     $email_body = "<p>Hello <strong>" . htmlspecialchars($full_name) . "</strong>,</p>

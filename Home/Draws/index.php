@@ -7,7 +7,7 @@ error_reporting(E_ALL);
 
 require_once __DIR__ . '/../../assets/config/config.php';
 require_once __DIR__ . '/../../assets/config/mailer.php';
-check_auth(['PARTNER', 'PRIMARY_VERIFIER', 'ADMIN']);
+check_auth(['PARTNER', 'PRIMARY_VERIFIER', 'ADMIN', 'STAKEHOLDER']);
 
 $error = '';
 $success = '';
@@ -399,7 +399,7 @@ include_once __DIR__ . '/../../assets/includes/sidebar.php';
     <div style="background: var(--charcoal); color: #ffffff; padding: 20px; border-radius: 4px; margin-bottom: 20px; border-left: 6px solid var(--red); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
         <div>
             <h2 style="margin: 0;"><i class="fa-solid fa-clock-rotate-left"></i> Lottery Draws History &amp; Certificates Archive</h2>
-            <p style="font-size: 0.85rem; color: var(--pale-charcoal); margin: 4px 0 0;">Search, filter, inspect full audit details, open official certificates, or re-dispatch notifications to stakeholders.</p>
+            <p style="font-size: 0.85rem; color: var(--pale-charcoal); margin: 4px 0 0;">Search, Filter, Open Official Certificates</p>
         </div>
         <?php if (in_array($_SESSION['role_code'] ?? '', ['PRIMARY_VERIFIER', 'ADMIN'], true)): ?>
             <a href="javascript:void(0);" onclick="openAddDrawModal();" style="background: var(--red); color: #ffffff; padding: 10px 16px; border-radius: 4px; text-decoration: none; font-weight: 700; font-size: 0.85rem;">
@@ -416,7 +416,10 @@ include_once __DIR__ . '/../../assets/includes/sidebar.php';
     <?php endif; ?>
 
     <!-- Quick-Filter Status Summary Strip -->
+     <!-- Only show for non-stakeholders -->
+      <?php if (!(isset($_SESSION['role_code']) && $_SESSION['role_code'] === 'STAKEHOLDER')): ?>
     <div class="history-kpi-strip">
+
         <a href="<?= build_history_url(['status' => '', 'page' => 1]) ?>" class="kpi-tile <?= $status_f === '' ? 'active-filter' : '' ?>" style="border-left: 4px solid var(--charcoal);">
             <div style="font-size: 0.75rem; font-weight: 700; color: var(--slate); text-transform: uppercase;">All Recorded Draws</div>
             <div style="font-size: 1.55rem; font-weight: 800; margin-top: 4px;"><?= (int)($stats['total_all'] ?? 0) ?></div>
@@ -434,6 +437,7 @@ include_once __DIR__ . '/../../assets/includes/sidebar.php';
             <div style="font-size: 1.55rem; font-weight: 800; margin-top: 4px;"><?= (int)($stats['total_drafts'] ?? 0) ?></div>
         </a>
     </div>
+    <?php endif; ?>
 
     <!-- Search & Filter Bar -->
     <form method="GET" class="filter-card">
@@ -600,8 +604,8 @@ include_once __DIR__ . '/../../assets/includes/sidebar.php';
                                             <i class="fa-solid fa-download"></i> Download PDF
                                         </a>
                                     <?php endif; ?>
-
-                                    <?php if ($d['status'] !== 'IN_PROGRESS'): ?>
+                                  <!-- and not stakeholder -->
+                                    <?php if ($d['status'] !== 'IN_PROGRESS' && (!(isset($_SESSION['role_code']) && $_SESSION['role_code'] === 'STAKEHOLDER'))): ?>
                                         <a href="<?= BASE_URL ?>Home/Draws/Review/?id=<?= urlencode((string)$d['draw_hash_code']) ?>" class="action-btn-sm" style="background: var(--ocean); color: #ffffff;" title="Inspect Full Details & Audit Trail">
                                             <i class="fa-solid fa-eye"></i> Details
                                         </a>

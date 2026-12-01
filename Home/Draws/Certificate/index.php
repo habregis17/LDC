@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../../../assets/config/config.php';
-check_auth(['PARTNER', 'PRIMARY_VERIFIER', 'ADMIN']);
+check_auth(['PARTNER', 'PRIMARY_VERIFIER', 'ADMIN', 'STAKEHOLDER']);
 
 $id_param = trim($_GET['id'] ?? '');
 $certified_notice = isset($_GET['certified']);

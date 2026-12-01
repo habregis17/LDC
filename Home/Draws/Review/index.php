@@ -5,6 +5,12 @@ require_once __DIR__ . '/../../../assets/includes/certificate_pdf_maker.php';
 
 check_auth(['PARTNER', 'ADMIN', 'PRIMARY_VERIFIER']);
 
+//if stakeholder redirect to draws page
+if (isset($_SESSION['role_code']) && $_SESSION['role_code'] === 'STAKEHOLDER') {
+    header('Location: ' . BASE_URL . 'Home/Draws/');
+    exit;
+} 
+
 $draw_id  = trim((string)($_GET['id'] ?? ''));
 $error    = '';
 $success  = '';
@@ -173,7 +179,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $draw['status'] !== 'CERTIFIED') {
                                   <li><strong>Draw Session:</strong> " . htmlspecialchars((string)$draw['draw_session']) . "</li>
                                   <li><strong>Draw Date:</strong> " . htmlspecialchars((string)$draw['draw_date']) . "</li>
                                   <li><strong>Certified Winning Numbers:</strong> " . htmlspecialchars($winning_nums_display) . "</li>
-                                  <li><strong>Certificate Hash:</strong> <span style='font-family: monospace;'>" . htmlspecialchars((string)$draw['draw_hash_code']) . "</span></li>
                               </ul>
                               <p>The official PDF certificate is attached to this email</p>";
 
@@ -797,10 +802,10 @@ include_once __DIR__ . '/../../../assets/includes/sidebar.php';
 <div id="cert-progress-modal">
     <div style="background: #ffffff; border-top: 5px solid var(--red); border-radius: 6px; padding: 24px 28px; max-width: 390px; width: 90%; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,0.25);">
         <div style="font-size: 1rem; font-weight: 800; color: var(--charcoal); margin-bottom: 8px;">
-            <i class="fa-solid fa-spinner fa-spin" style="color: var(--red);"></i> Certifying &amp; Sending Certificate...
+            <i class="fa-solid fa-spinner fa-spin" style="color: var(--red);"></i> Certifying &amp; Sending Certificate
         </div>
         <p style="font-size: 0.84rem; color: var(--slate); margin: 0; line-height: 1.45;">
-            Generating the official PDF certificate and sending it to stakeholders. Please wait...
+            Generating the official PDF certificate and sending it to our client / Stakeholders. Please wait...
         </p>
     </div>
 </div>
