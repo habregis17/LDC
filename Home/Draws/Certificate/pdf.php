@@ -20,7 +20,7 @@ if ($draw['status'] !== 'CERTIFIED') {
 }
 
 $protocol   = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? "https" : "http";
-$verify_url = $protocol . "://" . $_SERVER['HTTP_HOST'] . BASE_URL . "verify.php?ref=" . urlencode($draw['certificate_ref']) . "&hash=" . urlencode($draw['draw_hash_code']);
+$verify_url = $protocol . "://" . $_SERVER['HTTP_HOST'] . BASE_URL . "Verify?ref=" . urlencode($draw['certificate_ref']) . "&hash=" . urlencode($draw['draw_hash_code']);
 
 render_draw_certificate_pdf($draw, $verify_url, $mode);
 exit;
