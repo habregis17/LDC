@@ -146,15 +146,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $draw['status'] !== 'CERTIFIED') {
                 }
                 $to_recipients = array_values(array_unique($to_recipients));
 
-                // CC Primary Verifier and Partner
-                $cc_recipients = [];
-                foreach ([($draw['officer_email'] ?? ''), ($_SESSION['user_email'] ?? '')] as $cc_candidate) {
-                    $cc_mail = trim((string)$cc_candidate);
-                    if ($cc_mail !== '' && filter_var($cc_mail, FILTER_VALIDATE_EMAIL) && !in_array($cc_mail, $to_recipients, true)) {
-                        $cc_recipients[] = $cc_mail;
-                    }
+                // CC the verifier who verified the draw, current user (if any), and all users with role_id = 2
+                $cc_candidates = [
+                    $draw['officer_email'] ?? '',
+                    $_SESSION['user_email'] ?? '',
+                ];
+
+                // Fetch all users with role_id = 2 i.e Draw officers
+                $stmt = $pdo->prepare("
+                    SELECT email
+                    FROM users
+                    WHERE role_id = :role_id
+                    AND email IS NOT NULL
+                    AND TRIM(email) <> ''
+                    AND is_active = 1
+                ");
+                $stmt->execute([':role_id' => 2]);
+
+                while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                    $cc_candidates[] = $row['email'] ?? '';
                 }
-                $cc_recipients = array_values(array_unique($cc_recipients));
+
+                $to_lower = array_map(static fn($addr) => strtolower(trim((string)$addr)), $to_recipients);
+
+                $cc_recipients = [];
+                $seen_cc       = [];
+
+                foreach ($cc_candidates as $cc_candidate) {
+                    $cc_mail = trim((string)$cc_candidate);
+                    if ($cc_mail === '' || !filter_var($cc_mail, FILTER_VALIDATE_EMAIL)) {
+                        continue;
+                    }
+
+                    $key = strtolower($cc_mail);
+                    if (in_array($key, $to_lower, true) || isset($seen_cc[$key])) {
+                        continue;
+                    }
+
+                    $seen_cc[$key]   = true;
+                    $cc_recipients[] = $cc_mail;
+                }
 
                 // If no stakeholder rows exist, make verifier/partner the primary TO so notification still sends
                 if (empty($to_recipients) && !empty($cc_recipients)) {
@@ -173,7 +204,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $draw['status'] !== 'CERTIFIED') {
 
                 $winning_nums_display = (int)$draw['num1_a'] . ", " . (int)$draw['num2_a'] . ", " . (int)$draw['num3_a'] . ", " . (int)$draw['num4_a'] . ", " . (int)$draw['num5_a'];
                 $cert_subject = "Draw Certified - Certificate Ref " . $draw['certificate_ref'];
-                $cert_body    = "<p>Hello,</p>
+                $cert_body    = "<p>Dear Moja Rwanda Limited,</p>
                               <p>Lottery Draw Verification <strong>" . htmlspecialchars((string)$draw['certificate_ref']) . "</strong> has been officially <strong>CERTIFIED</strong> by Partner <strong>" . htmlspecialchars((string)$_SESSION['user_name']) . "</strong>.</p>
                               <ul style='background: #f4f6f9; padding: 14px; border-radius: 4px; list-style-type: none;'>
                                   <li><strong>Draw Session:</strong> " . htmlspecialchars((string)$draw['draw_session']) . "</li>
