@@ -114,8 +114,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <!-- BDO Logo centered -->
              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlvWnPWdQkwLxQ63ri_CCc0RiLA0Vvxy_WxT1ao2xrSA&s" alt="BDO Logo" style="width: 120px; margin-bottom: 15px;">
             <!-- <i class="fa-solid fa-diamond" style="font-size: 2.5rem; color: var(--red);"></i> -->
-            <h2 style="color: var(--charcoal); margin-top: 10px;">Loterry Draw Certification</h2>
-            <p style="font-size: 0.8rem; color: var(--slate);">Verrification Portal</p>
+            <h2 style="color: var(--charcoal); margin-top: 10px;">Lottery Draw Certification</h2>
+            <p style="font-size: 0.8rem; color: var(--slate);">Verification Portal</p>
         </div>
 
         <?php if ($error): ?>
